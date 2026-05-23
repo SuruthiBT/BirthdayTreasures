@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+.photo{
+
+width:300px;
+height:300px;
+
+border-radius:50%;
+
+margin-top:100px;
+
+opacity:0;
+
+transition:3s;
+
+border:5px solid gold;
+}
+
+.show{
+
+opacity:1;
+
+transform:scale(1.1);
+}
+
+#message{
+
+width:80%;
+
+margin:auto;
+
+font-size:30px;
+
+color:gold;
+
+margin-top:30px;
+}
+
+.sparkle{
+
+position:absolute;
+
+color:gold;
+
+font-size:30px;
+
+animation:spark 2s linear forwards;
+}
+
+@keyframes spark{
+
+0%{
+opacity:1;
+transform:translateY(0);
+}
+
+100%{
+opacity:0;
+transform:translateY(-300px);
+}
+
+}
+
+.petal{
+
+position:absolute;
+
+font-size:25px;
+
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px);
+}
+
+100%{
+transform:translateY(100vh);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+
+<source src="birthday.mp3">
+
+</audio>
+
+<img
+src="birthday.jpg"
+class="photo"
+id="photo"
+>
+
+<div id="message"></div>
+
+<script>
+
+for(let i=0;i<50;i++){
+
+let petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML="🌹";
+
+petal.style.left=Math.random()*100+"%";
+
+petal.style.animationDuration=
+(Math.random()*5+5)+"s";
+
+document.body.appendChild(petal);
+
+}
+
+for(let i=0;i<80;i++){
+
+let spark=document.createElement("div");
+
+spark.className="sparkle";
+
+spark.innerHTML="✨";
+
+spark.style.left=Math.random()*100+"%";
+
+spark.style.top=Math.random()*100+"%";
+
+document.body.appendChild(spark);
+
+}
+
+setTimeout(()=>{
+
+document
+.getElementById("photo")
+.classList.add("show");
+
+},1000);
+
+const text=
+"Happy Birthday My L❤️VE <br> May your life be filled with More Blessings,  happiness, success, love and endless joy. <br> You deserve the best in this world and I hope all your dreams come true. <br> I am so grateful to have you in my life and I look forward to creating many more beautiful memories together. <br> Wishing you a day that is as special as you are! ❤️";
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document
+.getElementById("message")
+.innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,50);
+
+}
+
+}
+
+setTimeout(typeWriter,2000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:black;
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+h1{
+margin-top:80px;
+font-size:70px;
+color:gold;
+}
+
+.gift{
+font-size:180px;
+cursor:pointer;
+animation:shake 2s infinite;
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0deg);}
+25%{transform:rotate(5deg);}
+75%{transform:rotate(-5deg);}
+}
+
+.heart{
+position:absolute;
+color:#ff4081;
+font-size:30px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-100px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Happy Birthday ❤️</h1>
+
+<h3>Click the Gift Box</h3>
+
+<div class="gift" onclick="openGift()">
+🎁
+</div>
+
+<script>
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=
+(Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+function openGift(){
+window.location.href="surprise.html";
+}
+
+</script>
+
+</body>
+</html>
